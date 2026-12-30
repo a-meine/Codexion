@@ -22,6 +22,7 @@ int	init_scheduler(t_simulation *sim)
 		return (0);
 	}
 	sim->next_request_order = 0;
+	sim->stop = 0;
 	return (1);
 }
 
@@ -29,6 +30,14 @@ void	destroy_scheduler(t_simulation *sim)
 {
 	pthread_cond_destroy(&sim->scheduler_cond);
 	pthread_mutex_destroy(&sim->scheduler_mutex);
+}
+
+void	stop_simulation(t_simulation *sim)
+{
+	pthread_mutex_lock(&sim->scheduler_mutex);
+	sim->stop = 1;
+	pthread_cond_broadcast(&sim->scheduler_cond);
+	pthread_mutex_unlock(&sim->scheduler_mutex);
 }
 
 static int	prepare_heap(t_heap *heap)

@@ -75,6 +75,7 @@ typedef struct s_simulation
 	pthread_mutex_t	scheduler_mutex;
 	pthread_cond_t	scheduler_cond;
 	long long		next_request_order;
+	int				stop;
 	t_dongle		*dongles;
 	int				initialized_dongles;
 	t_coder			*coders;
@@ -98,6 +99,7 @@ int			init_coders(t_simulation *sim);
 void		destroy_coders(t_simulation *sim);
 int			init_scheduler(t_simulation *sim);
 void		destroy_scheduler(t_simulation *sim);
+void		stop_simulation(t_simulation *sim);
 int			register_request(t_simulation *sim, t_coder *coder);
 long long	get_time_ms(void);
 void		print_state(t_simulation *sim, int coder_id, const char *message);
