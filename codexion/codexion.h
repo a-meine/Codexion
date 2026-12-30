@@ -101,6 +101,7 @@ int			init_scheduler(t_simulation *sim);
 void		destroy_scheduler(t_simulation *sim);
 void		stop_simulation(t_simulation *sim);
 int			register_request(t_simulation *sim, t_coder *coder);
+int			acquire_dongles(t_simulation *sim, t_coder *coder);
 long long	get_time_ms(void);
 void		print_state(t_simulation *sim, int coder_id, const char *message);
 
