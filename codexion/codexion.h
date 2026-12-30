@@ -76,6 +76,8 @@ int			heap_pop(t_heap *heap, t_request *result);
 void		heap_free(t_heap *heap);
 int			init_dongles(t_simulation *sim);
 void		destroy_dongles(t_simulation *sim);
+void		release_dongle(t_dongle *dongle, int cooldown);
+int			dongle_is_free(t_dongle *dongle);
 long long	get_time_ms(void);
 void		print_state(t_simulation *sim, int coder_id, const char *message);
 

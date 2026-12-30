@@ -52,3 +52,21 @@ void	destroy_dongles(t_simulation *sim)
 	sim->dongles = 0;
 	sim->initialized_dongles = 0;
 }
+
+void	release_dongle(t_dongle *dongle, int cooldown)
+{
+	pthread_mutex_lock(&dongle->mutex);
+	dongle->holder = 0;
+	dongle->available_at = get_time_ms() + cooldown;
+	pthread_mutex_unlock(&dongle->mutex);
+}
+
+int	dongle_is_free(t_dongle *dongle)
+{
+	int	is_free;
+
+	pthread_mutex_lock(&dongle->mutex);
+	is_free = (dongle->holder == 0 && get_time_ms() >= dongle->available_at);
+	pthread_mutex_unlock(&dongle->mutex);
+	return (is_free);
+}
