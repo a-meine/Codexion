@@ -6,7 +6,7 @@
 /*   By: ameine <ameine@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 12:01:48 by ameine            #+#    #+#             */
-/*   Updated: 2026/12/30 12:01:49 by ameine           ###   ########.fr       */
+/*   Updated: 2026/12/30 18:44:11 by ameine           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
-int	heap_grow(t_heap *heap)
+hoint	heap_grow(t_heap *heap)
 {
 	t_request	*new_requests;
 	int			new_capacity;
