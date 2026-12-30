@@ -27,6 +27,7 @@ int	init_dongles(t_simulation *sim)
 		sim->dongles[i].id = i;
 		sim->dongles[i].holder = 0;
 		sim->dongles[i].available_at = sim->start_time;
+		heap_init(&sim->dongles[i].requests, sim->config.scheduler);
 		if (pthread_mutex_init(&sim->dongles[i].mutex, 0) != 0)
 		{
 			destroy_dongles(sim);
@@ -45,6 +46,7 @@ void	destroy_dongles(t_simulation *sim)
 	i = 0;
 	while (i < sim->initialized_dongles)
 	{
+		heap_free(&sim->dongles[i].requests);
 		pthread_mutex_destroy(&sim->dongles[i].mutex);
 		i++;
 	}

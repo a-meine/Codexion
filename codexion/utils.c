@@ -50,6 +50,14 @@ int	request_before(t_request first, t_request second, t_scheduler scheduler)
 	return (first.coder_id < second.coder_id);
 }
 
+void	heap_init(t_heap *heap, t_scheduler scheduler)
+{
+	heap->requests = 0;
+	heap->size = 0;
+	heap->capacity = 0;
+	heap->scheduler = scheduler;
+}
+
 long long	get_time_ms(void)
 {
 	struct timeval	time;

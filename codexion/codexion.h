@@ -55,6 +55,7 @@ typedef struct s_dongle
 	int				holder;
 	long long		available_at;
 	pthread_mutex_t	mutex;
+	t_heap			requests;
 }	t_dongle;
 
 typedef struct s_coder
@@ -80,6 +81,7 @@ int			ft_strncmp(const char *s1, const char *s2, size_t n);
 int			parse_args(int argc, char **argv, t_config *config);
 int			request_before(t_request first, t_request second,
 				t_scheduler scheduler);
+void		heap_init(t_heap *heap, t_scheduler scheduler);
 int			heap_push(t_heap *heap, t_request request);
 t_request	*heap_peek(t_heap *heap);
 int			heap_pop(t_heap *heap, t_request *result);
