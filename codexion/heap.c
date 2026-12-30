@@ -14,7 +14,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
-static int	heap_grow(t_heap *heap)
+int	heap_grow(t_heap *heap)
 {
 	t_request	*new_requests;
 	int			new_capacity;

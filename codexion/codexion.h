@@ -85,6 +85,7 @@ int			parse_args(int argc, char **argv, t_config *config);
 int			request_before(t_request first, t_request second,
 				t_scheduler scheduler);
 void		heap_init(t_heap *heap, t_scheduler scheduler);
+int			heap_grow(t_heap *heap);
 int			heap_push(t_heap *heap, t_request request);
 t_request	*heap_peek(t_heap *heap);
 int			heap_pop(t_heap *heap, t_request *result);
@@ -97,6 +98,7 @@ int			init_coders(t_simulation *sim);
 void		destroy_coders(t_simulation *sim);
 int			init_scheduler(t_simulation *sim);
 void		destroy_scheduler(t_simulation *sim);
+int			register_request(t_simulation *sim, t_coder *coder);
 long long	get_time_ms(void);
 void		print_state(t_simulation *sim, int coder_id, const char *message);
 
