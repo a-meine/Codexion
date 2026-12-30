@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ameine <ameine@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 12:01:38 by ameine            #+#    #+#             */
+/*   Updated: 2026/12/30 12:01:39 by ameine           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CODEXION_H
 # define CODEXION_H
 
@@ -22,15 +34,48 @@ typedef struct s_config
 	t_scheduler	scheduler;
 }	t_config;
 
+typedef struct s_request
+{
+	int			coder_id;
+	long long	arrival_order;
+	long long	deadline;
+}	t_request;
+
+typedef struct s_heap
+{
+	t_request	*requests;
+	int			size;
+	int			capacity;
+	t_scheduler	scheduler;
+}	t_heap;
+
+typedef struct s_dongle
+{
+	int				id;
+	int				holder;
+	long long		available_at;
+	pthread_mutex_t	mutex;
+}	t_dongle;
+
 typedef struct s_simulation
 {
 	t_config		config;
 	long long		start_time;
 	pthread_mutex_t	log_mutex;
+	t_dongle		*dongles;
+	int				initialized_dongles;
 }	t_simulation;
 
 int			ft_strncmp(const char *s1, const char *s2, size_t n);
 int			parse_args(int argc, char **argv, t_config *config);
+int			request_before(t_request first, t_request second,
+				t_scheduler scheduler);
+int			heap_push(t_heap *heap, t_request request);
+t_request	*heap_peek(t_heap *heap);
+int			heap_pop(t_heap *heap, t_request *result);
+void		heap_free(t_heap *heap);
+int			init_dongles(t_simulation *sim);
+void		destroy_dongles(t_simulation *sim);
 long long	get_time_ms(void);
 void		print_state(t_simulation *sim, int coder_id, const char *message);
 

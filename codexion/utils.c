@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ameine <ameine@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 12:01:44 by ameine            #+#    #+#             */
+/*   Updated: 2026/12/30 12:01:45 by ameine           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 #include <stdio.h>
 #include <sys/time.h>
@@ -27,6 +39,15 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 		return (-1);
 	else
 		return ((unsigned char)*s1 - (unsigned char)*s2);
+}
+
+int	request_before(t_request first, t_request second, t_scheduler scheduler)
+{
+	if (scheduler == SCHEDULER_EDF && first.deadline != second.deadline)
+		return (first.deadline < second.deadline);
+	if (first.arrival_order != second.arrival_order)
+		return (first.arrival_order < second.arrival_order);
+	return (first.coder_id < second.coder_id);
 }
 
 long long	get_time_ms(void)
