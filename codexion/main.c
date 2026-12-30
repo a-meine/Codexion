@@ -17,15 +17,22 @@ static int	init_simulation(t_simulation *sim)
 {
 	if (pthread_mutex_init(&sim->log_mutex, 0) != 0)
 		return (0);
+	if (!init_scheduler(sim))
+	{
+		pthread_mutex_destroy(&sim->log_mutex);
+		return (0);
+	}
 	sim->start_time = get_time_ms();
 	if (!init_dongles(sim))
 	{
+		destroy_scheduler(sim);
 		pthread_mutex_destroy(&sim->log_mutex);
 		return (0);
 	}
 	if (!init_coders(sim))
 	{
 		destroy_dongles(sim);
+		destroy_scheduler(sim);
 		pthread_mutex_destroy(&sim->log_mutex);
 		return (0);
 	}
@@ -36,6 +43,7 @@ static void	destroy_simulation(t_simulation *sim)
 {
 	destroy_coders(sim);
 	destroy_dongles(sim);
+	destroy_scheduler(sim);
 	pthread_mutex_destroy(&sim->log_mutex);
 }
 

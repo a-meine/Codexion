@@ -72,6 +72,9 @@ typedef struct s_simulation
 	t_config		config;
 	long long		start_time;
 	pthread_mutex_t	log_mutex;
+	pthread_mutex_t	scheduler_mutex;
+	pthread_cond_t	scheduler_cond;
+	long long		next_request_order;
 	t_dongle		*dongles;
 	int				initialized_dongles;
 	t_coder			*coders;
@@ -92,6 +95,8 @@ void		release_dongle(t_dongle *dongle, int cooldown);
 int			dongle_is_free(t_dongle *dongle);
 int			init_coders(t_simulation *sim);
 void		destroy_coders(t_simulation *sim);
+int			init_scheduler(t_simulation *sim);
+void		destroy_scheduler(t_simulation *sim);
 long long	get_time_ms(void);
 void		print_state(t_simulation *sim, int coder_id, const char *message);
 
