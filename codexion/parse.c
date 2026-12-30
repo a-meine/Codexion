@@ -1,6 +1,5 @@
 #include "codexion.h"
 #include <limits.h>
-#include <string.h>
 
 // convert to int if possible and assign it to the pointer
 // else returns 0
@@ -53,9 +52,9 @@ int	parse_args(int argc, char **argv, t_config *config)
 		return (0);
 	if (!parse_numbers(argv, config))
 		return (0);
-	if (strcmp(argv[8], "fifo") == 0)
+	if (ft_strncmp(argv[8], "fifo", 5) == 0)
 		config->scheduler = SCHEDULER_FIFO;
-	else if (strcmp(argv[8], "edf") == 0)
+	else if (ft_strncmp(argv[8], "edf", 4) == 0)
 		config->scheduler = SCHEDULER_EDF;
 	else
 		return (0);
